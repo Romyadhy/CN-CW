@@ -1,3 +1,13 @@
 @import "tailwindcss";
 
 /* ponytail: no custom design tokens — Tailwind utilities only */
+
+@keyframes tap-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25) translateY(-6px); }
+  100% { transform: scale(1); }
+}
+
+.animate-tap-bounce {
+  animation: tap-bounce 0.3s ease-out;
+}
