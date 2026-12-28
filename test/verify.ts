@@ -12,6 +12,7 @@ import { generateLetterQuestion, resetLetterDeck } from '../src/pages/games/lett
 import { createDeck } from '../src/engine/deck'
 import { shuffle } from '../src/engine/shuffle'
 import { COUNTING_TOPICS, SENTENCE_TOPICS, LETTER_TOPICS } from '../src/engine/questionTypes'
+import { isMuted, setMuted, toggleMuted, playCorrect, playWrong, playCelebration, speak, stopSpeech } from '../src/engine/audio'
 
 console.log('🧪 Starting Verification Tests...\n')
 
@@ -179,6 +180,22 @@ assert(generateLetterQuestion(3).difficulty <= 3, 'Difficulty must not exceed 3'
 console.log(
   `✅ Letter Game passed. L1=${perLetterDifficulty[1]} L2=${perLetterDifficulty[2]} L3=${perLetterDifficulty[3]}`
 )
+
+// 5. Audio helper (no-op safely in Node without Web Audio / Speech APIs)
+console.log('\n--- 5. Testing Audio Utility ---')
+assert.strictEqual(isMuted(), false, 'audio starts unmuted')
+assert.strictEqual(toggleMuted(), true, 'toggleMuted flips to true')
+assert.strictEqual(isMuted(), true, 'isMuted reflects muted state')
+setMuted(false)
+assert.strictEqual(isMuted(), false, 'setMuted restores unmuted')
+assert.doesNotThrow(() => {
+  playCorrect()
+  playWrong()
+  playCelebration()
+  speak('Halo')
+  stopSpeech()
+}, 'audio helpers must safely no-op without window')
+console.log('✅ Audio utility passed.')
 
 console.log('\n🎉 ALL TESTS PASSED SUCCESSFULLY!')
 void DEFAULT_ADAPTIVE_CONFIG
