@@ -1,6 +1,9 @@
 import { useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useGameSession } from '../../../hooks/useGameSession'
+import MuteButton from '../../../components/MuteButton'
+import SpeakerIcon from '../../../components/SpeakerIcon'
+import { speak } from '../../../engine/audio'
 import { generateLetterQuestion, resetLetterDeck } from './letterGenerator'
 import { LETTERS_ADAPTIVE_CONFIG } from '../../../engine/adaptiveDifficulty'
 import type { LetterQuestion } from '../../../engine/questionTypes'
@@ -44,14 +47,29 @@ export default function LettersPage() {
       <header className="w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-3xl 2xl:max-w-5xl flex items-center justify-between">
         <Link to="/" className="rounded-full bg-white px-3 sm:px-5 2xl:px-8 py-1.5 sm:py-2.5 2xl:py-4 text-sm sm:text-base 2xl:text-2xl font-bold text-green-700 shadow-sm hover:shadow-md active:scale-95 transition-all">← Beranda</Link>
         <h1 className="text-base sm:text-2xl 2xl:text-4xl font-black text-green-800 tracking-tight">🔤 Lengkapi Huruf</h1>
-        <button onClick={handleRestart} className="rounded-full bg-white px-3 sm:px-5 2xl:px-8 py-1.5 sm:py-2.5 2xl:py-4 text-sm sm:text-base 2xl:text-2xl font-bold text-green-700 shadow-sm hover:shadow-md active:scale-95 transition-all">Ulang</button>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <MuteButton />
+          <button onClick={handleRestart} className="rounded-full bg-white px-3 sm:px-5 2xl:px-8 py-1.5 sm:py-2.5 2xl:py-4 text-sm sm:text-base 2xl:text-2xl font-bold text-green-700 shadow-sm hover:shadow-md active:scale-95 transition-all">Ulang</button>
+        </div>
       </header>
 
       <div className="text-sm sm:text-xl 2xl:text-3xl font-extrabold text-green-800 bg-white/80 px-4 sm:px-6 2xl:px-10 py-1 sm:py-2 2xl:py-3.5 rounded-full shadow-sm">⭐ Skor: {score}</div>
 
       <div className="w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-3xl 2xl:max-w-5xl bg-white rounded-3xl 2xl:rounded-[2.5rem] shadow-md p-4 sm:p-8 2xl:p-12 flex flex-col items-center gap-2 sm:gap-4 2xl:gap-8">
         <div className="text-6xl sm:text-8xl md:text-9xl">{image ?? '🔤'}</div>
-        <p className="text-4xl sm:text-6xl md:text-7xl 2xl:text-8xl font-black text-gray-800 tracking-widest text-center">{displayWord}</p>
+        <div className="flex items-center justify-center gap-2 sm:gap-3">
+          <p className="text-4xl sm:text-6xl md:text-7xl 2xl:text-8xl font-black text-gray-800 tracking-widest text-center">{displayWord}</p>
+          {hint && (
+            <button
+              type="button"
+              onClick={() => speak(hint)}
+              aria-label="Bacakan petunjuk"
+              className="shrink-0 rounded-full bg-green-100 hover:bg-green-200 text-green-700 p-2 sm:p-2.5 2xl:p-4 active:scale-95 transition flex items-center justify-center"
+            >
+              <SpeakerIcon />
+            </button>
+          )}
+        </div>
         {hint && <p className="text-sm sm:text-lg md:text-xl text-gray-500 text-center">{hint}</p>}
       </div>
 
