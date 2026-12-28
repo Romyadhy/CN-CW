@@ -3,6 +3,7 @@ import { useState, useCallback, useRef } from 'react'
 import { recordObservation, resetTracker } from '../engine/performanceTracker'
 import { computeNextDifficulty, resetAdaptiveState, type AdaptiveConfig, DEFAULT_ADAPTIVE_CONFIG } from '../engine/adaptiveDifficulty'
 import type { GameId } from '../engine/questionTypes'
+import { playCelebration, playCorrect, playWrong, stopSpeech } from '../engine/audio'
 
 export type FeedbackState = 'none' | 'correct' | 'wrong' | 'revealed'
 
@@ -45,6 +46,7 @@ export function useGameSession<Q>(
       setAttempts(nextAttempts)
 
       if (isCorrect) {
+        playCorrect()
         setFeedback('correct')
         setScore((s) => s + 1)
         totalCompletedRef.current += 1
@@ -80,6 +82,7 @@ export function useGameSession<Q>(
         // For a 3-choice game, 2 incorrect choices leave only 1 possible choice.
         // At that point, reveal the correct answer to prevent pointless guessing.
         if (updatedWrong.length >= maxMistakesBeforeReveal) {
+          playCelebration()
           setFeedback('revealed')
           totalCompletedRef.current += 1
 
@@ -106,6 +109,7 @@ export function useGameSession<Q>(
             levelRef.current = nextLvl
           }
         } else {
+          playWrong()
           setFeedback('wrong')
         }
       }
@@ -114,6 +118,7 @@ export function useGameSession<Q>(
   )
 
   const nextQuestion = useCallback(() => {
+    stopSpeech()
     setQuestion(generateQuestion(levelRef.current))
     setFeedback('none')
     setAttempts(0)
@@ -123,6 +128,7 @@ export function useGameSession<Q>(
   }, [generateQuestion])
 
   const restart = useCallback(() => {
+    stopSpeech()
     resetTracker(gameId)
     resetAdaptiveState(gameId)
     totalCompletedRef.current = 0
