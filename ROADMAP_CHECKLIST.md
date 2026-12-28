@@ -124,6 +124,7 @@ _Kebutuhan paling mendesak karena target anak usia 3–5 tahun belum lancar memb
   - _Checklist_:
     - [x] Animasi membal (_bounce_) saat buah disentuh.
     - [x] Menampilkan angka urutan kecil (1, 2, 3...) di atas buah yang sudah disentuh untuk melatih konsep _one-to-one correspondence_.
+<!-- BUG: INI MASIH ERROR -->
 
 ---
 
