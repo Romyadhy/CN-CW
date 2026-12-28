@@ -101,29 +101,29 @@ Daftar di bawah ini adalah aspek yang **masih menjadi kekurangan** dan perlu dis
 
 _Kebutuhan paling mendesak karena target anak usia 3–5 tahun belum lancar membaca._
 
-- [ ] **1.1 Integrasi Suara Pembaca Soal (Text-to-Speech / TTS)**
+- [x] **1.1 Integrasi Suara Pembaca Soal (Text-to-Speech / TTS)**
   - _Masalah_: Anak PAUD belum bisa membaca kalimat panjang di game Lengkapi Kata.
   - _Rencana_: Gunakan Web Speech API bawaan browser (`window.speechSynthesis`) suara Bahasa Indonesia (`id-ID`).
   - _Checklist_:
-    - [ ] Tombol speaker mini (🔊) di samping kalimat soal.
-    - [ ] Opsi tombol untuk membacakan pilihan kata saat disentuh.
-    - [ ] Bebas biaya & tanpa dependensi eksternal (100% native platform).
+    - [x] Tombol speaker mini (🔊) di samping kalimat soal.
+    - [x] Opsi tombol untuk membacakan pilihan kata saat disentuh.
+    - [x] Bebas biaya & tanpa dependensi eksternal (100% native platform).
 
-- [ ] **1.2 Efek Suara Ceria Sintetis (Sound Effects / SFX)**
+- [x] **1.2 Efek Suara Ceria Sintetis (Sound Effects / SFX)**
   - _Masalah_: Respon benar/salah saat ini hanya visual teks, anak balita merespons jauh lebih baik terhadap rangsangan audio.
   - _Rencana_: Buat synthesizer suara menggunakan Web Audio API native browser (~15 baris kode vanilla JS, tanpa file mp3).
   - _Checklist_:
-    - [ ] Suara merdu ceria (_Ting! ✨_) saat jawaban benar.
-    - [ ] Nada lembut bersahabat (_Oops/Pop_) saat pilihan belum tepat.
-    - [ ] Nada selebrasi saat berhasil menyelesaikan 3 percobaan.
-    - [ ] Tombol toggle Mute/Unmute audio di sudut layar.
+    - [x] Suara merdu ceria (_Ting! ✨_) saat jawaban benar.
+    - [x] Nada lembut bersahabat (_Oops/Pop_) saat pilihan belum tepat.
+    - [x] Nada selebrasi saat berhasil menyelesaikan 3 percobaan.
+    - [x] Tombol toggle Mute/Unmute audio di sudut layar.
 
-- [ ] **1.3 Interaktivitas Sentuh Buah (Tap-to-Count)**
+- [x] **1.3 Interaktivitas Sentuh Buah (Tap-to-Count)**
   - _Masalah_: Saat menghitung 7–10 buah di layar, anak balita sering lupa mana yang sudah dihitung karena gambar buah pasif.
   - _Rencana_: Setiap buah bisa di-tap satu per satu oleh jari anak.
   - _Checklist_:
-    - [ ] Animasi membal (_bounce_) saat buah disentuh.
-    - [ ] Menampilkan angka urutan kecil (1, 2, 3...) di atas buah yang sudah disentuh untuk melatih konsep _one-to-one correspondence_.
+    - [x] Animasi membal (_bounce_) saat buah disentuh.
+    - [x] Menampilkan angka urutan kecil (1, 2, 3...) di atas buah yang sudah disentuh untuk melatih konsep _one-to-one correspondence_.
 
 ---
 
